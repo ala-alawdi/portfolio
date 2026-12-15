@@ -14,7 +14,7 @@
 .damage-comparison{position:relative;isolation:isolate;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:#101d2c}
 .damage-comparison img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .damage-after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split));pointer-events:none}
-.demo-overlay{position:absolute;inset:0;background:rgba(239,68,68,.32);mix-blend-mode:multiply}
+.damage-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .comparison-divider{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;transform:translateX(-50%);pointer-events:none;z-index:3}
 .comparison-divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border:2px solid white;border-radius:50%;display:grid;place-items:center;background:#3298ed;color:white;font-size:24px}
 .damage-comparison input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:5;touch-action:pan-y}
@@ -78,14 +78,14 @@
         <div class="section-heading-row"><h2>Projects with a purpose.</h2><p>Building practical systems while developing deeper skills in AI and computer vision.</p></div>
         <article class="project-card featured">
           <div class="project-visual comparison-wrap">
-            <div class="damage-comparison" style="--split:50%">
-              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Concrete_cracked.jpg?width=960" alt="Cracked concrete before annotation" />
-              <div class="damage-after"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Concrete_cracked.jpg?width=960" alt="" /><div class="demo-overlay"></div></div>
-              <span class="comparison-label original-label">Original</span><span class="comparison-label output-label">Demo overlay</span>
+            <div class="damage-comparison" style="--split:50%" title="Bridge photograph: NPS / Doug Madsen, public domain. Manual illustrative outline.">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Lewis_River_Bridge_-_Spalling_concrete_%2842223630094%29.jpg" alt="Damaged Lewis River Bridge concrete before annotation" />
+              <div class="damage-after"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Lewis_River_Bridge_-_Spalling_concrete_%2842223630094%29.jpg" alt="" /><svg class="damage-outline" viewBox="0 0 960 720" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M253 432 L268 405 L321 392 L348 371 L389 359 L426 339 L458 326 L493 306 L544 282 L590 265 L632 249 L674 228 L705 210 L718 166 L705 131 L727 112 L770 108 L824 81 L889 54 L960 21 L960 192 L914 218 L861 240 L811 265 L754 287 L703 310 L649 335 L595 361 L537 389 L477 418 L419 442 L361 467 L309 487 L277 490 L260 474 Z" fill="none" stroke="#ff4545" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M222 462 L236 475 L231 512 L217 548 L209 590 L199 637 L183 677 L168 668 L182 625 L190 582 L198 539 L210 499 Z" fill="none" stroke="#ff4545" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
+              <span class="comparison-label original-label">Original</span><span class="comparison-label output-label">Damage outline (demo)</span>
               <div class="comparison-divider" aria-hidden="true"><span>↔</span></div>
-              <input type="range" min="0" max="100" value="50" aria-label="Compare original photo and illustrative damage overlay" oninput="this.parentElement.style.setProperty('--split',this.value+'%')" />
+              <input type="range" min="0" max="100" value="50" aria-label="Compare original bridge photo and manually outlined damage" oninput="this.parentElement.style.setProperty('--split',this.value+'%')" />
             </div>
-            <p class="comparison-credit">Drag to compare · Illustrative overlay, not actual model output. <a href="https://commons.wikimedia.org/wiki/File:Concrete_cracked.jpg">Public-domain photo: Wikimedia Commons</a>.</p>
+            
           </div>
           <div class="project-info">
             <p class="project-number">FEATURED PROJECT · COMPUTER VISION</p>
