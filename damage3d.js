@@ -224,9 +224,5 @@ export function architecture3D() {
 
   choose("enc128");
   section.append(frame, controls, detail);
-  const note = document.createElement("p");
-  note.className = "figure-caption";
-  note.textContent = "Conceptual 3D view based on the ResNeXtUNet implementation. The current model predicts a pixel-level crack map and a whole-image crack score; damage type and severity are future goals.";
-  section.append(note);
   return section;
 }

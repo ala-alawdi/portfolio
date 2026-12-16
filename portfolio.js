@@ -1,5 +1,5 @@
 import { architecture3D } from "./unet3d.js?v=8";
-import { architecture3D as damageArchitecture3D } from "./damage3d.js?v=9";
+import { architecture3D as damageArchitecture3D } from "./damage3d.js?v=10";
 
 function node(tag, className, value) {
   const item = document.createElement(tag);
@@ -206,7 +206,7 @@ document.querySelectorAll(".compare").forEach(activateSlider);
 const cards = document.querySelector("#project-cards");
 const study = document.querySelector("#case-study");
 try {
-  const response = await fetch("./projects.json");
+  const response = await fetch("./projects.json?v=10");
   if (!response.ok) throw new Error("Project index unavailable");
   const projects = await response.json();
   if (cards) cards.replaceChildren(...projects.map(projectCard));

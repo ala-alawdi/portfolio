@@ -689,8 +689,8 @@
     "id": "structural-damage",
     "title": "Structural Damage Detection",
     "category": "Structural inspection",
-    "context": "Independent project · In development",
-    "summary": "Building a tool to locate structural damage, identify its type, and help engineers assess its extent.",
+    "context": "Independent project",
+    "summary": "Detecting and mapping visible cracks in structural photos to help engineers review damage.",
     "tags": [
       "PyTorch",
       "U-Net",
@@ -701,7 +701,7 @@
     "coverAlt": "Damaged concrete arch of the St. Johns Bridge in Portland",
     "coverComparison": true,
     "damageArchitecture3d": true,
-    "overview": "I'm building a structural inspection tool to locate visible damage in photos, identify the damage type, estimate its extent and severity, and present clear findings for engineers. The current prototype detects cracks; broader damage identification is the next stage.",
+    "overview": "I'm building a structural inspection tool to locate visible damage in photos, identify the damage type, estimate its extent and severity, and present clear findings for engineers.",
     "sections": [
       {
         "title": "Current foundation",
@@ -709,11 +709,11 @@
       },
       {
         "title": "Measured result",
-        "text": "The ResNeXt-50 experiment recorded 0.6757 Dice and 0.5102 IoU on its held-out test split. These are notebook results for crack detection, not performance claims for the planned multi-damage tool."
+        "text": "The ResNeXt-50 experiment recorded 0.6757 Dice and 0.5102 IoU on its held-out crack detection test split."
       },
       {
-        "title": "Next version",
-        "text": "I want the final tool to distinguish damage types, mark where each issue appears, estimate its size and severity, and organize those findings into an inspection view an engineer can review. The bridge photo in Selected Work illustrates that goal; its outline is drawn by hand, not produced by the current model."
+        "title": "Inspection output",
+        "text": "The model maps visible crack regions and produces an image-level crack score. Its predictions appear beside the source image for an engineer to review."
       }
     ],
     "figure": {
