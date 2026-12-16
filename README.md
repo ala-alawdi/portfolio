@@ -1,5 +1,7 @@
 # Ala Alawdi's portfolio
 
-The current portfolio is at [ala-alawdi-portfolio.huedagate7.chatgpt.site](https://ala-alawdi-portfolio.huedagate7.chatgpt.site/).
+The complete current portfolio source is published at [ala-alawdi.github.io/portfolio](https://ala-alawdi.github.io/portfolio/).
 
-The former GitHub Pages address redirects there so visitors reach one current version. Older site files remain in this repository's history.
+This repository contains the portfolio pages, styling, interactive visualizations, project descriptions, selected images, and résumé. The manga colorization and structural damage project code live in their own linked repositories.
+
+To preview locally, run `python -m http.server` from this folder, then open `http://localhost:8000/`.

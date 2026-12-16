@@ -1,0 +1,731 @@
+[
+  {
+    "id": "manga-colorization",
+    "title": "Manga Colorization",
+    "category": "Image translation",
+    "context": "Image generation · Model experiments",
+    "summary": "Turning grayscale manga panels into color with a U-Net generator and a PatchGAN discriminator.",
+    "tags": [
+      "PyTorch",
+      "U-Net",
+      "PatchGAN"
+    ],
+    "cover": "assets/manga-cover-exp9-generated.webp",
+    "coverAlt": "Two manga pages colored using saved Experiment 9 model weights",
+    "overview": "I explored ways to color grayscale manga pages with U-Net models and adversarial training. The comparison below shows how the saved predictions changed across nine experiments.",
+    "sections": [
+      {
+        "title": "From baseline to GAN",
+        "text": "The first model used a U-Net trained with pixel-wise L1 loss. Later experiments added a conditional PatchGAN, perceptual and edge losses, and a pretrained ResNeXt-50 encoder. Experiment 9 continued from Experiment 7 checkpoints because they already included VGG-19 perceptual loss, while Experiment 8 did not. The GitHub repository contains the notebooks and supporting Python files."
+      },
+      {
+        "title": "Reading the comparison",
+        "text": "Choose an experiment and a page to see its saved prediction beside the grayscale input. The comparison sheets preserve outputs for all nine experiments, even where a notebook was updated instead of saved as a separate version. Match the set and page number when comparing models. For Experiment 9, I ran the saved generator on Sample 209 and twenty more distinct grayscale pages."
+      }
+    ],
+    "comparison": {
+      "heading": "Explore saved model outputs",
+      "models": [
+        {
+          "label": "Experiment 1 · U-Net baseline",
+          "description": "Ten pages from the labeled Experiments 1–7 sheet, plus five separately saved pages.",
+          "notebook": "https://github.com/ala-alawdi/manga-colorization-models/blob/main/training_baseline.ipynb",
+          "samples": [
+            {
+              "label": "Set A · Page 1",
+              "input": "assets/manga-gallery/a-01-input.webp",
+              "output": "assets/manga-gallery/a-01-exp1.webp"
+            },
+            {
+              "label": "Set A · Page 2",
+              "input": "assets/manga-gallery/a-02-input.webp",
+              "output": "assets/manga-gallery/a-02-exp1.webp"
+            },
+            {
+              "label": "Set A · Page 3",
+              "input": "assets/manga-gallery/a-03-input.webp",
+              "output": "assets/manga-gallery/a-03-exp1.webp"
+            },
+            {
+              "label": "Set A · Page 4",
+              "input": "assets/manga-gallery/a-04-input.webp",
+              "output": "assets/manga-gallery/a-04-exp1.webp"
+            },
+            {
+              "label": "Set A · Page 5",
+              "input": "assets/manga-gallery/a-05-input.webp",
+              "output": "assets/manga-gallery/a-05-exp1.webp"
+            },
+            {
+              "label": "Set A · Page 6",
+              "input": "assets/manga-gallery/a-06-input.webp",
+              "output": "assets/manga-gallery/a-06-exp1.webp"
+            },
+            {
+              "label": "Set A · Page 7",
+              "input": "assets/manga-gallery/a-07-input.webp",
+              "output": "assets/manga-gallery/a-07-exp1.webp"
+            },
+            {
+              "label": "Set A · Page 8",
+              "input": "assets/manga-gallery/a-08-input.webp",
+              "output": "assets/manga-gallery/a-08-exp1.webp"
+            },
+            {
+              "label": "Set A · Page 9",
+              "input": "assets/manga-gallery/a-09-input.webp",
+              "output": "assets/manga-gallery/a-09-exp1.webp"
+            },
+            {
+              "label": "Set A · Page 10",
+              "input": "assets/manga-gallery/a-10-input.webp",
+              "output": "assets/manga-gallery/a-10-exp1.webp"
+            },
+            {
+              "label": "Set B · Page 1",
+              "input": "assets/manga-gallery/b-01-input.webp",
+              "output": "assets/manga-gallery/b-01-exp1.webp"
+            },
+            {
+              "label": "Set B · Page 2",
+              "input": "assets/manga-gallery/b-02-input.webp",
+              "output": "assets/manga-gallery/b-02-exp1.webp"
+            },
+            {
+              "label": "Set B · Page 3",
+              "input": "assets/manga-gallery/b-03-input.webp",
+              "output": "assets/manga-gallery/b-03-exp1.webp"
+            },
+            {
+              "label": "Set B · Page 4",
+              "input": "assets/manga-gallery/b-04-input.webp",
+              "output": "assets/manga-gallery/b-04-exp1.webp"
+            },
+            {
+              "label": "Set B · Page 5",
+              "input": "assets/manga-gallery/b-05-input.webp",
+              "output": "assets/manga-gallery/b-05-exp1.webp"
+            }
+          ]
+        },
+        {
+          "label": "Experiment 2",
+          "description": "Ten saved pages from the labeled Experiments 1–7 comparison sheet.",
+          "samples": [
+            {
+              "label": "Set A · Page 1",
+              "input": "assets/manga-gallery/a-01-input.webp",
+              "output": "assets/manga-gallery/a-01-exp2.webp"
+            },
+            {
+              "label": "Set A · Page 2",
+              "input": "assets/manga-gallery/a-02-input.webp",
+              "output": "assets/manga-gallery/a-02-exp2.webp"
+            },
+            {
+              "label": "Set A · Page 3",
+              "input": "assets/manga-gallery/a-03-input.webp",
+              "output": "assets/manga-gallery/a-03-exp2.webp"
+            },
+            {
+              "label": "Set A · Page 4",
+              "input": "assets/manga-gallery/a-04-input.webp",
+              "output": "assets/manga-gallery/a-04-exp2.webp"
+            },
+            {
+              "label": "Set A · Page 5",
+              "input": "assets/manga-gallery/a-05-input.webp",
+              "output": "assets/manga-gallery/a-05-exp2.webp"
+            },
+            {
+              "label": "Set A · Page 6",
+              "input": "assets/manga-gallery/a-06-input.webp",
+              "output": "assets/manga-gallery/a-06-exp2.webp"
+            },
+            {
+              "label": "Set A · Page 7",
+              "input": "assets/manga-gallery/a-07-input.webp",
+              "output": "assets/manga-gallery/a-07-exp2.webp"
+            },
+            {
+              "label": "Set A · Page 8",
+              "input": "assets/manga-gallery/a-08-input.webp",
+              "output": "assets/manga-gallery/a-08-exp2.webp"
+            },
+            {
+              "label": "Set A · Page 9",
+              "input": "assets/manga-gallery/a-09-input.webp",
+              "output": "assets/manga-gallery/a-09-exp2.webp"
+            },
+            {
+              "label": "Set A · Page 10",
+              "input": "assets/manga-gallery/a-10-input.webp",
+              "output": "assets/manga-gallery/a-10-exp2.webp"
+            }
+          ]
+        },
+        {
+          "label": "Experiment 3",
+          "description": "Ten pages from the shared comparison sheet, plus five separately saved Experiment 3 pages.",
+          "samples": [
+            {
+              "label": "Set A · Page 1",
+              "input": "assets/manga-gallery/a-01-input.webp",
+              "output": "assets/manga-gallery/a-01-exp3.webp"
+            },
+            {
+              "label": "Set A · Page 2",
+              "input": "assets/manga-gallery/a-02-input.webp",
+              "output": "assets/manga-gallery/a-02-exp3.webp"
+            },
+            {
+              "label": "Set A · Page 3",
+              "input": "assets/manga-gallery/a-03-input.webp",
+              "output": "assets/manga-gallery/a-03-exp3.webp"
+            },
+            {
+              "label": "Set A · Page 4",
+              "input": "assets/manga-gallery/a-04-input.webp",
+              "output": "assets/manga-gallery/a-04-exp3.webp"
+            },
+            {
+              "label": "Set A · Page 5",
+              "input": "assets/manga-gallery/a-05-input.webp",
+              "output": "assets/manga-gallery/a-05-exp3.webp"
+            },
+            {
+              "label": "Set A · Page 6",
+              "input": "assets/manga-gallery/a-06-input.webp",
+              "output": "assets/manga-gallery/a-06-exp3.webp"
+            },
+            {
+              "label": "Set A · Page 7",
+              "input": "assets/manga-gallery/a-07-input.webp",
+              "output": "assets/manga-gallery/a-07-exp3.webp"
+            },
+            {
+              "label": "Set A · Page 8",
+              "input": "assets/manga-gallery/a-08-input.webp",
+              "output": "assets/manga-gallery/a-08-exp3.webp"
+            },
+            {
+              "label": "Set A · Page 9",
+              "input": "assets/manga-gallery/a-09-input.webp",
+              "output": "assets/manga-gallery/a-09-exp3.webp"
+            },
+            {
+              "label": "Set A · Page 10",
+              "input": "assets/manga-gallery/a-10-input.webp",
+              "output": "assets/manga-gallery/a-10-exp3.webp"
+            },
+            {
+              "label": "Set B · Page 1",
+              "input": "assets/manga-gallery/b-01-input.webp",
+              "output": "assets/manga-gallery/b-01-exp3.webp"
+            },
+            {
+              "label": "Set B · Page 2",
+              "input": "assets/manga-gallery/b-02-input.webp",
+              "output": "assets/manga-gallery/b-02-exp3.webp"
+            },
+            {
+              "label": "Set B · Page 3",
+              "input": "assets/manga-gallery/b-03-input.webp",
+              "output": "assets/manga-gallery/b-03-exp3.webp"
+            },
+            {
+              "label": "Set B · Page 4",
+              "input": "assets/manga-gallery/b-04-input.webp",
+              "output": "assets/manga-gallery/b-04-exp3.webp"
+            },
+            {
+              "label": "Set B · Page 5",
+              "input": "assets/manga-gallery/b-05-input.webp",
+              "output": "assets/manga-gallery/b-05-exp3.webp"
+            }
+          ]
+        },
+        {
+          "label": "Experiment 4",
+          "description": "Ten pages from the shared comparison sheet, plus five separately saved Experiment 4 pages.",
+          "samples": [
+            {
+              "label": "Set A · Page 1",
+              "input": "assets/manga-gallery/a-01-input.webp",
+              "output": "assets/manga-gallery/a-01-exp4.webp"
+            },
+            {
+              "label": "Set A · Page 2",
+              "input": "assets/manga-gallery/a-02-input.webp",
+              "output": "assets/manga-gallery/a-02-exp4.webp"
+            },
+            {
+              "label": "Set A · Page 3",
+              "input": "assets/manga-gallery/a-03-input.webp",
+              "output": "assets/manga-gallery/a-03-exp4.webp"
+            },
+            {
+              "label": "Set A · Page 4",
+              "input": "assets/manga-gallery/a-04-input.webp",
+              "output": "assets/manga-gallery/a-04-exp4.webp"
+            },
+            {
+              "label": "Set A · Page 5",
+              "input": "assets/manga-gallery/a-05-input.webp",
+              "output": "assets/manga-gallery/a-05-exp4.webp"
+            },
+            {
+              "label": "Set A · Page 6",
+              "input": "assets/manga-gallery/a-06-input.webp",
+              "output": "assets/manga-gallery/a-06-exp4.webp"
+            },
+            {
+              "label": "Set A · Page 7",
+              "input": "assets/manga-gallery/a-07-input.webp",
+              "output": "assets/manga-gallery/a-07-exp4.webp"
+            },
+            {
+              "label": "Set A · Page 8",
+              "input": "assets/manga-gallery/a-08-input.webp",
+              "output": "assets/manga-gallery/a-08-exp4.webp"
+            },
+            {
+              "label": "Set A · Page 9",
+              "input": "assets/manga-gallery/a-09-input.webp",
+              "output": "assets/manga-gallery/a-09-exp4.webp"
+            },
+            {
+              "label": "Set A · Page 10",
+              "input": "assets/manga-gallery/a-10-input.webp",
+              "output": "assets/manga-gallery/a-10-exp4.webp"
+            },
+            {
+              "label": "Set B · Page 1",
+              "input": "assets/manga-gallery/b-01-input.webp",
+              "output": "assets/manga-gallery/b-01-exp4.webp"
+            },
+            {
+              "label": "Set B · Page 2",
+              "input": "assets/manga-gallery/b-02-input.webp",
+              "output": "assets/manga-gallery/b-02-exp4.webp"
+            },
+            {
+              "label": "Set B · Page 3",
+              "input": "assets/manga-gallery/b-03-input.webp",
+              "output": "assets/manga-gallery/b-03-exp4.webp"
+            },
+            {
+              "label": "Set B · Page 4",
+              "input": "assets/manga-gallery/b-04-input.webp",
+              "output": "assets/manga-gallery/b-04-exp4.webp"
+            },
+            {
+              "label": "Set B · Page 5",
+              "input": "assets/manga-gallery/b-05-input.webp",
+              "output": "assets/manga-gallery/b-05-exp4.webp"
+            }
+          ]
+        },
+        {
+          "label": "Experiment 5 · GAN / LAB",
+          "description": "Ten saved pages from the labeled Experiments 1–7 comparison sheet.",
+          "notebook": "https://github.com/ala-alawdi/manga-colorization-models/blob/main/training_GAN_exp5_LAB_.ipynb",
+          "samples": [
+            {
+              "label": "Set A · Page 1",
+              "input": "assets/manga-gallery/a-01-input.webp",
+              "output": "assets/manga-gallery/a-01-exp5.webp"
+            },
+            {
+              "label": "Set A · Page 2",
+              "input": "assets/manga-gallery/a-02-input.webp",
+              "output": "assets/manga-gallery/a-02-exp5.webp"
+            },
+            {
+              "label": "Set A · Page 3",
+              "input": "assets/manga-gallery/a-03-input.webp",
+              "output": "assets/manga-gallery/a-03-exp5.webp"
+            },
+            {
+              "label": "Set A · Page 4",
+              "input": "assets/manga-gallery/a-04-input.webp",
+              "output": "assets/manga-gallery/a-04-exp5.webp"
+            },
+            {
+              "label": "Set A · Page 5",
+              "input": "assets/manga-gallery/a-05-input.webp",
+              "output": "assets/manga-gallery/a-05-exp5.webp"
+            },
+            {
+              "label": "Set A · Page 6",
+              "input": "assets/manga-gallery/a-06-input.webp",
+              "output": "assets/manga-gallery/a-06-exp5.webp"
+            },
+            {
+              "label": "Set A · Page 7",
+              "input": "assets/manga-gallery/a-07-input.webp",
+              "output": "assets/manga-gallery/a-07-exp5.webp"
+            },
+            {
+              "label": "Set A · Page 8",
+              "input": "assets/manga-gallery/a-08-input.webp",
+              "output": "assets/manga-gallery/a-08-exp5.webp"
+            },
+            {
+              "label": "Set A · Page 9",
+              "input": "assets/manga-gallery/a-09-input.webp",
+              "output": "assets/manga-gallery/a-09-exp5.webp"
+            },
+            {
+              "label": "Set A · Page 10",
+              "input": "assets/manga-gallery/a-10-input.webp",
+              "output": "assets/manga-gallery/a-10-exp5.webp"
+            }
+          ]
+        },
+        {
+          "label": "Experiment 6",
+          "description": "Ten saved pages from the labeled Experiments 1–7 comparison sheet.",
+          "samples": [
+            {
+              "label": "Set A · Page 1",
+              "input": "assets/manga-gallery/a-01-input.webp",
+              "output": "assets/manga-gallery/a-01-exp6.webp"
+            },
+            {
+              "label": "Set A · Page 2",
+              "input": "assets/manga-gallery/a-02-input.webp",
+              "output": "assets/manga-gallery/a-02-exp6.webp"
+            },
+            {
+              "label": "Set A · Page 3",
+              "input": "assets/manga-gallery/a-03-input.webp",
+              "output": "assets/manga-gallery/a-03-exp6.webp"
+            },
+            {
+              "label": "Set A · Page 4",
+              "input": "assets/manga-gallery/a-04-input.webp",
+              "output": "assets/manga-gallery/a-04-exp6.webp"
+            },
+            {
+              "label": "Set A · Page 5",
+              "input": "assets/manga-gallery/a-05-input.webp",
+              "output": "assets/manga-gallery/a-05-exp6.webp"
+            },
+            {
+              "label": "Set A · Page 6",
+              "input": "assets/manga-gallery/a-06-input.webp",
+              "output": "assets/manga-gallery/a-06-exp6.webp"
+            },
+            {
+              "label": "Set A · Page 7",
+              "input": "assets/manga-gallery/a-07-input.webp",
+              "output": "assets/manga-gallery/a-07-exp6.webp"
+            },
+            {
+              "label": "Set A · Page 8",
+              "input": "assets/manga-gallery/a-08-input.webp",
+              "output": "assets/manga-gallery/a-08-exp6.webp"
+            },
+            {
+              "label": "Set A · Page 9",
+              "input": "assets/manga-gallery/a-09-input.webp",
+              "output": "assets/manga-gallery/a-09-exp6.webp"
+            },
+            {
+              "label": "Set A · Page 10",
+              "input": "assets/manga-gallery/a-10-input.webp",
+              "output": "assets/manga-gallery/a-10-exp6.webp"
+            }
+          ]
+        },
+        {
+          "label": "Experiment 7 · ResNeXt-50 U-Net",
+          "description": "Ten saved pages from the labeled Experiments 1–7 comparison sheet.",
+          "notebook": "https://github.com/ala-alawdi/manga-colorization-models/blob/main/training_GAN_exp7.ipynb",
+          "samples": [
+            {
+              "label": "Set A · Page 1",
+              "input": "assets/manga-gallery/a-01-input.webp",
+              "output": "assets/manga-gallery/a-01-exp7.webp"
+            },
+            {
+              "label": "Set A · Page 2",
+              "input": "assets/manga-gallery/a-02-input.webp",
+              "output": "assets/manga-gallery/a-02-exp7.webp"
+            },
+            {
+              "label": "Set A · Page 3",
+              "input": "assets/manga-gallery/a-03-input.webp",
+              "output": "assets/manga-gallery/a-03-exp7.webp"
+            },
+            {
+              "label": "Set A · Page 4",
+              "input": "assets/manga-gallery/a-04-input.webp",
+              "output": "assets/manga-gallery/a-04-exp7.webp"
+            },
+            {
+              "label": "Set A · Page 5",
+              "input": "assets/manga-gallery/a-05-input.webp",
+              "output": "assets/manga-gallery/a-05-exp7.webp"
+            },
+            {
+              "label": "Set A · Page 6",
+              "input": "assets/manga-gallery/a-06-input.webp",
+              "output": "assets/manga-gallery/a-06-exp7.webp"
+            },
+            {
+              "label": "Set A · Page 7",
+              "input": "assets/manga-gallery/a-07-input.webp",
+              "output": "assets/manga-gallery/a-07-exp7.webp"
+            },
+            {
+              "label": "Set A · Page 8",
+              "input": "assets/manga-gallery/a-08-input.webp",
+              "output": "assets/manga-gallery/a-08-exp7.webp"
+            },
+            {
+              "label": "Set A · Page 9",
+              "input": "assets/manga-gallery/a-09-input.webp",
+              "output": "assets/manga-gallery/a-09-exp7.webp"
+            },
+            {
+              "label": "Set A · Page 10",
+              "input": "assets/manga-gallery/a-10-input.webp",
+              "output": "assets/manga-gallery/a-10-exp7.webp"
+            }
+          ]
+        },
+        {
+          "label": "Experiment 8",
+          "description": "Ten saved pages from the separate, labeled Experiment 8 comparison sheet.",
+          "notebook": "https://github.com/ala-alawdi/manga-colorization-models/blob/main/training_GAN_exp8.ipynb",
+          "samples": [
+            {
+              "label": "Set B · Page 1",
+              "input": "assets/manga-gallery/b-01-input.webp",
+              "output": "assets/manga-gallery/b-01-exp8.webp"
+            },
+            {
+              "label": "Set B · Page 2",
+              "input": "assets/manga-gallery/b-02-input.webp",
+              "output": "assets/manga-gallery/b-02-exp8.webp"
+            },
+            {
+              "label": "Set B · Page 3",
+              "input": "assets/manga-gallery/b-03-input.webp",
+              "output": "assets/manga-gallery/b-03-exp8.webp"
+            },
+            {
+              "label": "Set B · Page 4",
+              "input": "assets/manga-gallery/b-04-input.webp",
+              "output": "assets/manga-gallery/b-04-exp8.webp"
+            },
+            {
+              "label": "Set B · Page 5",
+              "input": "assets/manga-gallery/b-05-input.webp",
+              "output": "assets/manga-gallery/b-05-exp8.webp"
+            },
+            {
+              "label": "Set B · Page 6",
+              "input": "assets/manga-gallery/b-06-input.webp",
+              "output": "assets/manga-gallery/b-06-exp8.webp"
+            },
+            {
+              "label": "Set B · Page 7",
+              "input": "assets/manga-gallery/b-07-input.webp",
+              "output": "assets/manga-gallery/b-07-exp8.webp"
+            },
+            {
+              "label": "Set B · Page 8",
+              "input": "assets/manga-gallery/b-08-input.webp",
+              "output": "assets/manga-gallery/b-08-exp8.webp"
+            },
+            {
+              "label": "Set B · Page 9",
+              "input": "assets/manga-gallery/b-09-input.webp",
+              "output": "assets/manga-gallery/b-09-exp8.webp"
+            },
+            {
+              "label": "Set B · Page 10",
+              "input": "assets/manga-gallery/b-10-input.webp",
+              "output": "assets/manga-gallery/b-10-exp8.webp"
+            }
+          ]
+        },
+        {
+          "label": "Experiment 9 · GAN + VGG-19",
+          "description": "Sample 209 and twenty other distinct manga pages were colored with the saved Experiment 9 generator weights. The additional page comes from the project's Manga60M notebook.",
+          "notebook": "https://github.com/ala-alawdi/manga-colorization-models/blob/main/manga_colorization_model_experiment_9.ipynb",
+          "samples": [
+            {
+              "label": "Set A · Page 7",
+              "input": "assets/manga-exp9-generated/sample-209-input.webp",
+              "output": "assets/manga-exp9-generated/sample-209-exp9.webp"
+            },
+            {
+              "label": "Set A · Page 1",
+              "input": "assets/manga-exp9-generated/set-a-01-input.webp",
+              "output": "assets/manga-exp9-generated/set-a-01-exp9.webp"
+            },
+            {
+              "label": "Set A · Page 2",
+              "input": "assets/manga-exp9-generated/set-a-02-input.webp",
+              "output": "assets/manga-exp9-generated/set-a-02-exp9.webp"
+            },
+            {
+              "label": "Set A · Page 3",
+              "input": "assets/manga-exp9-generated/set-a-03-input.webp",
+              "output": "assets/manga-exp9-generated/set-a-03-exp9.webp"
+            },
+            {
+              "label": "Set A · Page 4",
+              "input": "assets/manga-exp9-generated/set-a-04-input.webp",
+              "output": "assets/manga-exp9-generated/set-a-04-exp9.webp"
+            },
+            {
+              "label": "Set A · Page 5",
+              "input": "assets/manga-exp9-generated/set-a-05-input.webp",
+              "output": "assets/manga-exp9-generated/set-a-05-exp9.webp"
+            },
+            {
+              "label": "Set A · Page 6",
+              "input": "assets/manga-exp9-generated/set-a-06-input.webp",
+              "output": "assets/manga-exp9-generated/set-a-06-exp9.webp"
+            },
+            {
+              "label": "Set A · Page 8",
+              "input": "assets/manga-exp9-generated/set-a-08-input.webp",
+              "output": "assets/manga-exp9-generated/set-a-08-exp9.webp"
+            },
+            {
+              "label": "Set A · Page 9",
+              "input": "assets/manga-exp9-generated/set-a-09-input.webp",
+              "output": "assets/manga-exp9-generated/set-a-09-exp9.webp"
+            },
+            {
+              "label": "Set A · Page 10",
+              "input": "assets/manga-exp9-generated/set-a-10-input.webp",
+              "output": "assets/manga-exp9-generated/set-a-10-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 1",
+              "input": "assets/manga-exp9-generated/set-b-01-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-01-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 2",
+              "input": "assets/manga-exp9-generated/set-b-02-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-02-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 3",
+              "input": "assets/manga-exp9-generated/set-b-03-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-03-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 4",
+              "input": "assets/manga-exp9-generated/set-b-04-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-04-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 5",
+              "input": "assets/manga-exp9-generated/set-b-05-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-05-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 6",
+              "input": "assets/manga-exp9-generated/set-b-06-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-06-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 7",
+              "input": "assets/manga-exp9-generated/set-b-07-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-07-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 8",
+              "input": "assets/manga-exp9-generated/set-b-08-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-08-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 9",
+              "input": "assets/manga-exp9-generated/set-b-09-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-09-exp9.webp"
+            },
+            {
+              "label": "Set B · Page 10",
+              "input": "assets/manga-exp9-generated/set-b-10-input.webp",
+              "output": "assets/manga-exp9-generated/set-b-10-exp9.webp"
+            },
+            {
+              "label": "Additional manga page",
+              "input": "assets/manga-exp9-generated/extra-page-input.webp",
+              "output": "assets/manga-exp9-generated/extra-page-exp9.webp"
+            }
+          ]
+        }
+      ],
+      "defaultModel": 8,
+      "caption": "Set A has ten matched pages for Experiments 1–7 and 9. Set B has saved pages for Experiments 1, 3, 4, 8, and 9. Choose the same set and page number to compare versions. Experiment 9 outputs were generated from its saved weights."
+    },
+    "links": [
+      {
+        "label": "View all project files on GitHub",
+        "url": "https://github.com/ala-alawdi/manga-colorization-models"
+      },
+      {
+        "label": "Open Experiment 7 notebook",
+        "url": "https://github.com/ala-alawdi/manga-colorization-models/blob/main/training_GAN_exp7.ipynb"
+      },
+      {
+        "label": "Open Experiment 9 notebook",
+        "url": "https://github.com/ala-alawdi/manga-colorization-models/blob/main/manga_colorization_model_experiment_9.ipynb"
+      }
+    ],
+    "architecture3d": true
+  },
+  {
+    "id": "structural-damage",
+    "title": "Structural Damage Detection",
+    "category": "Structural inspection",
+    "context": "Independent project · In development",
+    "summary": "Building a tool to locate structural damage, identify its type, and help engineers assess its extent.",
+    "tags": [
+      "PyTorch",
+      "U-Net",
+      "ResNeXt-50",
+      "Damage detection"
+    ],
+    "cover": "assets/bridge-damage-odot.jpg",
+    "coverAlt": "Damaged concrete arch of the St. Johns Bridge in Portland",
+    "coverComparison": true,
+    "damageArchitecture3d": true,
+    "overview": "I'm building a structural inspection tool to locate visible damage in photos, identify the damage type, estimate its extent and severity, and present clear findings for engineers. The current prototype detects cracks; broader damage identification is the next stage.",
+    "sections": [
+      {
+        "title": "Current foundation",
+        "text": "The current crack model uses a U-Net decoder with a pretrained ResNeXt-50 encoder. I trained and evaluated it on OmniCrack30k images with held-out test data, then saved its predictions for review."
+      },
+      {
+        "title": "Measured result",
+        "text": "The ResNeXt-50 experiment recorded 0.6757 Dice and 0.5102 IoU on its held-out test split. These are notebook results for crack detection, not performance claims for the planned multi-damage tool."
+      },
+      {
+        "title": "Next version",
+        "text": "I want the final tool to distinguish damage types, mark where each issue appears, estimate its size and severity, and organize those findings into an inspection view an engineer can review. The bridge photo in Selected Work illustrates that goal; its outline is drawn by hand, not produced by the current model."
+      }
+    ],
+    "figure": {
+      "image": "assets/damage-model-cover.webp",
+      "alt": "Concrete crack image and the model's predicted crack overlay",
+      "caption": "Actual held-out test image and the predicted crack overlay from the ResNeXt-50 experiment."
+    },
+    "links": [
+      {
+        "label": "View notebooks on GitHub",
+        "url": "https://github.com/ala-alawdi/structural-damage-detection"
+      }
+    ]
+  }
+]
